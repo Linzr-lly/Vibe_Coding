@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let student = {
+      name:" 小沐",
+      age: 18,
+      sex: "女",
+      address: "中国"
+    }
+    let str = JSON.stringify(student);//将对象转换为字符串格式
+    console.log(str);
+    let obj = JSON.parse(str);//将字符串转换为对象格式
+    console.log(obj);
+    </script>
+  
+</body>
+</html>

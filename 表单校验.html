@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+        label {
+            display: inline-block;
+            width: 80px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            width: 150px;
+        }
+
+        .tip {
+            color: #ff0000;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+  <div id = "form">
+        <h1>用户注册</h1>
+        <form>
+            <label for="username">用户名：</label>
+            <input type="text" id="username" name="username" placeholder="用户名不能为空且长度在4-16个字符">
+            <span class="tip" id="name_msg"></span> <br>
+            <label for="phone">手机号：</label>
+            <input type="text" id="phone" name="phone" placeholder="手机号不能为空且长度为11位">
+            <span class="tip" id="phone_msg"></span>
+            <br>
+
+            <input type="submit" value="提交" class="btn">
+            <input type="reset" value="重置" class="btn">
+        </form>
+    </div>
+    <script>  
+      let form = document.querySelector("form");
+      let username = document.querySelector("#username");
+      let name_msg = document.querySelector("#name_msg");
+      let phone = document.querySelector("#phone");
+      let phone_msg = document.querySelector("#phone_msg");
+      function checkName(){
+        let name = username.value;
+        if(name == "" || name.length <4 ||name.length>16){
+          name_msg.innerHTML = "用户名不合法";
+          name_msg.style.color = "red";
+        }else{
+          name_msg.innerHTML = "用户名合法";
+          name_msg.style.color = "green";
+        }
+      }
+      username.addEventListener("blur",checkName);
+      function checkPhone(){
+        let p = phone.value;
+        let message = "";
+        let flag = true;
+        if(p == "" || p.length != 11){
+          message = "手机号不合法";
+          flag = false;
+          phone_msg.innerHTML = message;
+          phone_msg.style.color = "red";
+        }else{
+          message = "手机号合法";
+          flag = true;
+          phone_msg.innerHTML = message;
+          phone_msg.style.color = "green";
+        }
+      }
+      document.querySelector("#phone").addEventListener("blur",checkPhone);
+      //简要写法 
+    </script>
+ 
+    
+</body>
+</html>

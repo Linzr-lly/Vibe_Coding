@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抽奖案例</title>
+  <style> 
+    table {
+      width: 60%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      text-align: center;
+      margin: auto;
+      margin-top: 20px;
+      line-height: 30px;
+      font-family: 'Courier New', 华文中宋, monospace;
+    }
+    table,
+    tr,
+    th,
+    td {
+      border: 1px solid black;
+    }
+    h1 {
+      text-align: center;
+    }
+    #btn {
+      display: block;/* 关键：把它变成块级元素，才能使用 margin: auto */
+      margin:  auto ;
+      width: 100px;
+      height: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<br>
+  <h1 id="title">抽奖</h1>
+  <table>
+    <tr>
+      <th>小米su7</th>
+      <th>iPhone 18</th>
+      <th>2元代金券</th>
+      <th>谢谢惠顾</th>
+      <th>再抽一次</th>
+    </tr>
+    
+    </table>  
+  </br> </br>
+  <input type="button" value="抽奖" id="btn">
+  <script>
+    let array = ["小米su7","iPhone 18","2元代金券","谢谢惠顾","再抽一次"]
+    let btn = document.getElementById("btn");
+    btn.addEventListener("click",()=>{
+      let index = parseInt(Math.random()*array.length);
+      alert("恭喜你抽中了  "+array[index]+"！");
+    })
+  </script>
+  
+</body>
+</html>

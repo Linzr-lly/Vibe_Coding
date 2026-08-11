@@ -1,0 +1,17 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span id="span"></span>
+    <script>
+       let span =  document.querySelector("#span")
+         span.innerText = "<i>嘿嘿嘿</i>"
+         //显示文本内容,不解析HTML标签,会自动转义特殊字符
+         //相较于innerHTML,innerText更安全,因为不会执行HTML标签
+    //    span.innerHTML = "<i>嘿嘿嘿</i>"
+    </script>
+</body>
+</html>

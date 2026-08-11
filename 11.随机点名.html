@@ -1,0 +1,87 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #content {
+            width: 400px;
+            margin: auto;
+            text-align: center;
+
+        }
+
+        #show {
+            width: 400px;
+            height: 100px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            line-height: 100px;
+        }
+
+        #btn {
+            width: 80px;
+            height: 30px;
+            background-color: coral;
+            color: aliceblue;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="content">
+        <div id="show"></div>
+        <input type="button" id="btn" value="开始抽取">
+    </div>
+    <script>
+        let btn = document.querySelector("#btn");
+        let show = document.querySelector("#show");
+        // 全部人名汇总
+        const nameList = [
+            "张体军", "王立程", "谭中成",
+            "李龙祥", "闫新月", "杨光婷", "杨青松",
+            "郝小龙", "秦福根", "梁倍铭", "李德宇",
+            "徐鹏飞", "赵子路", "袁寿暄", "安方宁",
+            "从业桐", "赵会斌", "李天顺", "姜盛峰",
+            "孙明瑞", "刘福晨", "陈松",
+            "苗强", "卢奕丞", "张晋", "周兴宇", "臧浩运",
+            "袁昊", "韩立志", "张景康", "常泽彪",
+            "黄铮", "徐子翼", "郭鹏", "王绍华", "吴延成",
+            "李瑞龙", "张亚宁", "刘晓丹", "逯文博",
+            "马睿辰", "冉鑫", "明辉", "许延帅", "许英杰",
+            "王泽阳", "黄德玺", "刘泽龙",
+            "陈杰", "刘鑫睿"
+        ];
+        let flag = true
+        btn.addEventListener("click", () => {
+            if (flag) {
+                //1.计时器  开始抽取
+                timer = setInterval(function () {
+                    //1.1随机一个班级名字
+                    let index = parseInt(Math.random() * nameList.length)
+                    let name = nameList[index]
+                    //1.2名字展示在show框里
+                    show.innerHTML = name
+                }, 80)
+                //2.开始抽取 修改成 停止抽取
+                btn.value = "停止抽取"
+                //3.修改标记
+                flag = false
+            } else {
+                //停止抽取
+                //1.关掉计时器
+                clearInterval(timer)
+                //2.停止抽取 修改成 开始抽取
+                btn.value = "开始抽取"
+                //3.修改标记
+                flag = true
+            }
+
+        })
+
+    </script>
+</body>
+
+</html>

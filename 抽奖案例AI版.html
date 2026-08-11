@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抽奖案例</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 40px 50px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      max-width: 700px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: 6px;
+      text-shadow: none;
+      animation: titleGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0%   { filter: drop-shadow(0 0 8px rgba(247, 151, 30, 0.5)); }
+      100% { filter: drop-shadow(0 0 20px rgba(255, 210, 0, 0.9)); }
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      margin-bottom: 30px;
+      letter-spacing: 4px;
+    }
+
+    /* ========== 表格样式 ========== */
+    .table-wrapper {
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #ffd200;
+      text-transform: uppercase;
+      border-bottom: 2px solid rgba(255, 210, 0, 0.3);
+    }
+
+    thead th:first-child {
+      border-radius: 16px 0 0 0;
+    }
+
+    thead th:last-child {
+      border-radius: 0 16px 0 0;
+    }
+
+    tbody td {
+      padding: 16px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    tbody tr:last-child td:first-child {
+      border-radius: 0 0 0 16px;
+    }
+
+    tbody tr:last-child td:last-child {
+      border-radius: 0 0 16px 0;
+    }
+
+    /* 奖品等级徽章 */
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .badge-special {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #1a1a2e;
+    }
+
+    .badge-first {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: #fff;
+    }
+
+    .badge-second {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+    }
+
+    .badge-third {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+    }
+
+    .badge-normal {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ccc;
+    }
+
+    .prize-name {
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+
+    .prize-icon {
+      font-size: 24px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* 高亮中奖行 */
+    tbody tr.winner {
+      background: rgba(255, 210, 0, 0.15) !important;
+      animation: winnerPulse 0.5s ease-in-out 3;
+    }
+
+    tbody tr.winner td {
+      color: #ffd200;
+      font-weight: 700;
+      border-bottom-color: rgba(255, 210, 0, 0.3);
+    }
+
+    @keyframes winnerPulse {
+      0%, 100% { background: rgba(255, 210, 0, 0.15); }
+      50%      { background: rgba(255, 210, 0, 0.3); }
+    }
+
+    /* 滚动动画 */
+    tbody tr.rolling {
+      background: rgba(255, 255, 255, 0.1) !important;
+      transition: background 0.08s ease;
+    }
+
+    tbody tr.rolling td {
+      color: #ffd200;
+      transition: color 0.08s ease;
+    }
+
+    /* ========== 按钮 ========== */
+    .btn-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 14px 50px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      color: #1a1a2e;
+    }
+
+    .btn-lottery {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      box-shadow: 0 8px 30px rgba(247, 151, 30, 0.4);
+    }
+
+    .btn-lottery:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(247, 151, 30, 0.6);
+    }
+
+    .btn-lottery:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 15px rgba(247, 151, 30, 0.3);
+    }
+
+    .btn-lottery:disabled {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.3);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    /* ========== 结果弹窗 ========== */
+    .result-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .result-overlay.show {
+      display: flex;
+    }
+
+    .result-card {
+      background: linear-gradient(145deg, #1e1e3a, #2a2a5a);
+      border: 2px solid rgba(255, 210, 0, 0.5);
+      border-radius: 24px;
+      padding: 40px 50px;
+      text-align: center;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+
+    .result-card .result-icon {
+      font-size: 80px;
+      margin-bottom: 10px;
+      animation: bounceIcon 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounceIcon {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    .result-card h2 {
+      color: #ffd200;
+      font-size: 28px;
+      margin-bottom: 6px;
+      letter-spacing: 3px;
+    }
+
+    .result-card .prize-text {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .result-card .btn-close {
+      padding: 10px 40px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #1a1a2e;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+
+    .result-card .btn-close:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(247, 151, 30, 0.5);
+    }
+
+    /* 纸屑 */
+    .confetti {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 结果弹窗 -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="result-icon">🎉</div>
+      <h2>恭喜中奖</h2>
+      <p class="prize-text" id="prizeText"></p>
+      <button class="btn-close" id="btnClose">确 定</button>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div class="container">
+    <h1>🎰 幸 运 抽 奖 🎰</h1>
+    <p class="subtitle">· LUCKY DRAW ·</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>奖品等级</th>
+            <th>奖品名称</th>
+          </tr>
+        </thead>
+        <tbody id="prizeTable">
+          <tr data-index="0">
+            <td>01</td>
+            <td><span class="badge badge-special">特等奖</span></td>
+            <td><span class="prize-icon">🚗</span><span class="prize-name">小米 SU7</span></td>
+          </tr>
+          <tr data-index="1">
+            <td>02</td>
+            <td><span class="badge badge-first">一等奖</span></td>
+            <td><span class="prize-icon">📱</span><span class="prize-name">iPhone 18</span></td>
+          </tr>
+          <tr data-index="2">
+            <td>03</td>
+            <td><span class="badge badge-second">二等奖</span></td>
+            <td><span class="prize-icon">🎫</span><span class="prize-name">500 元代金券</span></td>
+          </tr>
+          <tr data-index="3">
+            <td>04</td>
+            <td><span class="badge badge-third">三等奖</span></td>
+            <td><span class="prize-icon">🧸</span><span class="prize-name">精美礼品一份</span></td>
+          </tr>
+          <tr data-index="4">
+            <td>05</td>
+            <td><span class="badge badge-normal">参与奖</span></td>
+            <td><span class="prize-icon">😊</span><span class="prize-name">谢谢惠顾</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-wrapper">
+      <button class="btn btn-lottery" id="btn">🎯 开始抽奖</button>
+      <button class="btn btn-reset" id="btnReset">🔄 重置</button>
+    </div>
+  </div>
+
+  <script>
+    const prizes = [
+      { name: "小米 SU7",         icon: "🚗", badge: "badge-special", level: "特等奖" },
+      { name: "iPhone 18",      icon: "📱", badge: "badge-first",   level: "一等奖" },
+      { name: "500 元代金券",    icon: "🎫", badge: "badge-second",  level: "二等奖" },
+      { name: "精美礼品一份",    icon: "🧸", badge: "badge-third",   level: "三等奖" },
+      { name: "谢谢惠顾",        icon: "😊", badge: "badge-normal",  level: "参与奖" },
+    ];
+
+    const btn = document.getElementById("btn");
+    const btnReset = document.getElementById("btnReset");
+    const resultOverlay = document.getElementById("resultOverlay");
+    const prizeText = document.getElementById("prizeText");
+    const btnClose = document.getElementById("btnClose");
+    const tbody = document.getElementById("prizeTable");
+    const rows = tbody.querySelectorAll("tr");
+
+    let isRolling = false;
+    let rollTimer = null;
+    let currentRollIndex = 0;
+    let rollSpeed = 60; // 初始滚动速度（ms）
+
+    // 抽奖按钮
+    btn.addEventListener("click", () => {
+      if (isRolling) return;
+      startRoll();
+    });
+
+    // 重置按钮
+    btnReset.addEventListener("click", resetAll);
+
+    // 关闭弹窗
+    btnClose.addEventListener("click", () => {
+      resultOverlay.classList.remove("show");
+      btn.disabled = false;
+    });
+
+    // 点击遮罩关闭
+    resultOverlay.addEventListener("click", (e) => {
+      if (e.target === resultOverlay) {
+        resultOverlay.classList.remove("show");
+        btn.disabled = false;
+      }
+    });
+
+    function startRoll() {
+      isRolling = true;
+      btn.disabled = true;
+      btn.textContent = "🎰 抽奖中...";
+      currentRollIndex = 0;
+      rollSpeed = 60;
+
+      // 清除之前的高亮
+      rows.forEach(r => r.classList.remove("winner", "rolling"));
+
+      // 随机目标索引
+      const targetIndex = Math.floor(Math.random() * prizes.length);
+
+      // 滚动总次数（让动画看起来有感觉）
+      const totalRolls = 15 + targetIndex; // 至少滚 3 圈
+
+      let rollCount = 0;
+
+      function roll() {
+        // 移除当前高亮
+        rows[currentRollIndex].classList.remove("rolling");
+
+        // 移动到下一个
+        currentRollIndex = (currentRollIndex + 1) % rows.length;
+        rows[currentRollIndex].classList.add("rolling");
+
+        rollCount++;
+
+        if (rollCount >= totalRolls) {
+          // 停止滚动，显示结果
+          clearTimeout(rollTimer);
+          rows.forEach(r => r.classList.remove("rolling"));
+          rows[currentRollIndex].classList.add("winner");
+
+          const prize = prizes[currentRollIndex];
+          prizeText.textContent = prize.icon + " " + prize.name;
+          btn.textContent = "🎯 开始抽奖";
+
+          // 延迟弹出弹窗 + 纸屑
+          setTimeout(() => {
+            showResult(prize);
+          }, 400);
+
+          isRolling = false;
+          return;
+        }
+
+        // 逐渐减速
+        if (rollCount > totalRolls - 8) {
+          rollSpeed += 25;
+        }
+
+        rollTimer = setTimeout(roll, rollSpeed);
+      }
+
+      roll();
+    }
+
+    function showResult(prize) {
+      resultOverlay.classList.add("show");
+      createConfetti();
+    }
+
+    function resetAll() {
+      if (isRolling) {
+        clearTimeout(rollTimer);
+        isRolling = false;
+      }
+      rows.forEach(r => r.classList.remove("winner", "rolling"));
+      btn.disabled = false;
+      btn.textContent = "🎯 开始抽奖";
+      resultOverlay.classList.remove("show");
+    }
+
+    // 纸屑特效
+    function createConfetti() {
+      const colors = ["#ffd200", "#f7971e", "#e74c3c", "#2ecc71", "#3498db", "#9b59b6", "#1abc9c"];
+      const shapes = ["■", "●", "▲", "★", "♦"];
+
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement("span");
+        confetti.className = "confetti";
+        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.top = -(Math.random() * 60 + 10) + "px";
+        confetti.style.fontSize = (Math.random() * 16 + 10) + "px";
+        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        confetti.style.animationDelay = Math.random() * 0.5 + "s";
+        document.body.appendChild(confetti);
+
+        // 动画结束后清理
+        setTimeout(() => {
+          confetti.remove();
+        }, 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table {
+      /* 设置表格的宽度 */
+      width: 60%;
+      /* 将表格边框合并，消除单元格之间的间距 */
+      border-collapse: collapse;
+      /* 将表格边框间的距离设置为0，确保没有任何间距 */
+      border-spacing: 0;
+      /* 文本居中对齐 */
+      text-align: center;
+      /* 版心居中展示 */
+      margin: auto;
+      /* 距离顶部的外边距 */
+      margin-top: 20px;
+      /* 行高 */
+      line-height: 30px;
+      /* 字体 */
+      font-family: 'Courier New', 华文中宋, monospace;
+    }
+
+    table,
+    tr,
+    th,
+    td {
+      /* 设置表格的边框 */
+      border: 1px solid black;
+    }
+
+    h1 {
+      /* 文本居中对齐 */
+      text-align: center;
+    }
+
+    .footer_btn {
+      /* 文本居中对齐 */
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="title">用户信息表</h1>
+
+  <table>
+    <tr>
+      <th>编号</th>
+      <th>姓名</th>
+      <th>年龄</th>
+      <th>性别</th>
+      <th>爱好</th>
+    </tr>
+    <tr class="data">
+      <td>1</td>
+      <td>Tom</td>
+      <td>18</td>
+      <td>男</td>
+      <td>Java , JS , HTML , Vue</td>
+    </tr>
+    <tr class="data">
+      <td>2</td>
+      <td>Cat</td>
+      <td>12</td>
+      <td>女</td>
+      <td>Java , JS , HTML , Vue</td>
+    </tr>
+    <tr class="data">
+      <td>3</td>
+      <td>Lee</td>
+      <td>21</td>
+      <td>男</td>
+      <td>Java , Vue</td>
+    </tr>
+    <tr class="data">
+      <td>4</td>
+      <td>Jerry</td>
+      <td>19</td>
+      <td>女</td>
+      <td>JS , HTML , Vue</td>
+    </tr>
+    <tr class="data">
+      <td>5</td>
+      <td>Jack</td>
+      <td>25</td>
+      <td>男</td>
+      <td>Java</td>
+    </tr>
+    <tr class="data">
+      <td>6</td>
+      <td>Jones</td>
+      <td>22</td>
+      <td>女</td>
+      <td>HTML , Vue</td>
+    </tr>
+  </table>
+
+  <script>
+    //1. 获取表格中的数据行 DOM对象
+    let trs = document.querySelectorAll('.data');//获取所有数据行,返回一个类数组对象
+    for (let i = 0; i < trs.length; i++) {
+      const tr = trs[i];  //先把当前这一行单独拿出来，放在手边，方便我一会儿给它加颜色
+      //
+      //2. 判断, 如果是奇数行, 设置背景颜色为 #FBFBD4; 如果是偶数行, 设置背景颜色为: #D9D9FA
+      tr.addEventListener('mouseenter', () => {
+        console.log("鼠标移入了...");
+
+        if (i % 2 == 0) {
+          tr.style.backgroundColor = "#D9D9FA";
+        } else {
+          tr.style.backgroundColor = "#FBFBD4";
+        }
+      })
+      tr.addEventListener('mouseleave', () => {
+        console.log("鼠标移出了了...");
+        tr.style.backgroundColor = "white";
+      })
+    }
+    //2.第二种遍历方式
+    /* trs.forEach((tr,index) => {
+    //处理鼠标移入功能
+    tr.addEventListener('mouseenter',()=>{
+           //偶数行 ，改变底色 #D9D9FA
+           if (index % 2 == 0) {
+               tr.style = "background-color: #D9D9FA";
+           } else {
+               //奇数行 ,改变底色  #FBFBD4
+               tr.style = "background-color: #FBFBD4";
+           }
+       })
+       //处理鼠标移出功能
+       tr.addEventListener('mouseleave',()=>{
+           tr.style="background-color: "
+       })
+  }); */
+  </script>
+</body>
+
+</html>

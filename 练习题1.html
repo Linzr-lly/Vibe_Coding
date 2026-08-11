@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!-- 添加一个容器用来显示倒计时 -->
+  <div id="result"></div>
+
+  <script>
+    let count = 5;
+    let c = confirm("是否确认支付？");
+
+    if (c) {
+      // 1. 设置跳转定时器
+      setTimeout(function() {
+        window.location.href = "https://yandex.com";
+      }, 5000);
+
+      // 2. 设置倒计时显示
+      let timer = setInterval(function() {
+        count--;
+        
+        // ✅ 修正：将整个 HTML 字符串包在引号里
+        document.getElementById("result").innerHTML = 
+          "您好，支付完成。" + count + "秒之后将自动跳转至<a href='https://yandex.com'>官网</a>首页~<br>";
+
+        // 如果倒计时结束，清除定时器（可选）
+        if (count <= 0) {
+          clearInterval(timer);
+        }
+      }, 1000);
+      
+    } else {
+      document.getElementById("result").innerHTML = "支付失败";
+    }
+  </script>
+</body>
+</html>

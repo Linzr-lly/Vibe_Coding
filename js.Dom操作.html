@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="sid1">Dom1</div>
+  <div id="sid2">Dom2</div>
+  <div class="class">我是class1</div>
+  <div class="class">我是class2</div>
+  <div class="class">我是class3</div>
+  <script>
+    let s1 = document.querySelector("#sid1");
+    console.log(s1);
+    s1.innerHTML = "壹号玩家"
+    let s2 = document.querySelector("#sid2");
+    console.log(s2);
+    s2.innerHTML = "二号战场"
+    let e3 = document.querySelectorALL(".class");
+    console.log(e3[1].innerHTML);
+    console.log(e3[2].innerHTML);
+    console.log(e3[0].innerHTML);
+    e3[0].innerHTML = "我是class1";
+
+  </script>
+</body>
+
+</html>

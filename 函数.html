@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // 函数
+    function fun1(){
+      document.write('hello world');
+    }
+    fun1();
+    document.write('<br>');
+    // 函数参数
+    function intoduce(name,age){
+      document.write("我是"+name+"，我今年"+age+"岁");
+    }
+    intoduce("张三",18);
+    document.write('<br>');
+    function fun2(a,b){
+      let sum = a + b;
+    }
+    document.write("俩数和是  "+fun2(1,2)+"<br>");  //undefined  没有返回值，默认返回undefined
+    // 函数返回值
+    function add(a,b){
+      let sum = a + b;
+      return sum;  //return 有结束的作用，结束函数的执行
+      document.write(sum); //不执行
+    }
+    // 函数调用
+    document.write(add(1,2));
+    document.write('<br>');
+    </script>
+  
+</body>
+</html>

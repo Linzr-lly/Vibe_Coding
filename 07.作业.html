@@ -1,0 +1,86 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div style="font-size: 30px; text-align: center;" id="tb1">课程表</div>
+    <table width="800px" border="1" cellspacing="0" align="center">
+        <tr>
+            <th>学号</th>
+            <th>姓名</th>
+            <th>分数</th>
+            <th>评语</th>
+        </tr>
+        <tr align="center" class="data">
+            <td>001</td>
+            <td>张三</td>
+            <td>90</td>
+            <td>很优秀</td>
+        </tr>
+        <tr align="center" class="data">
+            <td>002</td>
+            <td>李四</td>
+            <td>92</td>
+            <td>优秀</td>
+        </tr>
+        <tr align="center" class="data">
+            <td>003</td>
+            <td>王五</td>
+            <td>83</td>
+            <td>很努力,不错</td>
+        </tr>
+        <tr align="center" class="data">
+            <td>004</td>
+            <td>赵六</td>
+            <td>98</td>
+            <td>666</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <div style="text-align: center;">
+        <input id="b1" type="button" value="改变标题内容">
+        <input id="b2" type="button" value="改变标题颜色">
+        <input id="b3" type="button" value="删除最后一行">
+    </div>
+
+
+    <script>
+        let b1 = document.querySelector("#b1");
+        let b2 = document.querySelector("#b2");
+        let b3 = document.querySelector("#b3");
+        let tb1 = document.querySelector("#tb1");
+
+
+        //1.改变内容
+        b1.addEventListener('click', () => {
+            tb1.innerHTML = "学习成绩表"
+        })
+
+        //2.改变颜色
+        let flag = true
+        b2.addEventListener('click', () => {
+            if (flag) {
+                tb1.style.color = "red"
+                flag = false
+            }else{
+                tb1.style.color = "black"
+                flag = true
+            }
+
+        })
+        //3.删除最后一行
+        b3.addEventListener('click', () => {
+            let trs = document.querySelectorAll(".data")
+            console.log(trs[trs.length - 1].remove())
+        })
+
+    </script>
+</body>
+
+</html>

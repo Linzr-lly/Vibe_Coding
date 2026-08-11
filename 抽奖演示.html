@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  table {
+    margin: auto;
+    width: 400px;
+    border-collapse: collapse;
+  }
+
+  td {
+    border: 1px solid #c3c3c3;
+    text-align: center;
+    line-height: 100px;
+  }
+ 
+</style>
+<body>
+  <button id="lotteryButton">开始抽奖</button>
+  <div id="result"></div>
+
+  <table>
+    <tr>
+      <td>刘亦菲</td>
+      <td>周迅</td>
+      <td>张韶涵</td>
+    </tr>
+
+    <tr>
+      <td>王祖贤</td>
+      <td>蔡依林</td>
+      <td>蔡少芬</td>
+    </tr>
+
+    <tr>
+      <td>钟丽缇</td>
+      <td>钟楚红</td>
+      <td>黎姿</td>
+    </tr>
+
+  </table>
+
+  <script>
+      //1.获取按钮并给与绑定事件
+      let btn=document.querySelector("button");
+      //3.获取所有的表格元素
+     let tds= document.querySelectorAll("td");
+     //定义变量记录上一次随机的索引
+     let lastIndex=0;
+     //4.定义按钮变量的状态，分为两个状态，1开始抽奖，2停止抽奖
+     let flag=false;//true表示开始抽奖，false表示停止抽奖
+     let timeId;
+      //2绑定事件
+      btn.addEventListener('click',function(){
+        //给flag赋值，第一次点击肯定是开始抽奖按钮，那么新的flag=true,会走if判断逻辑，然后第二次点击是停止抽奖按钮，那么！flag=false,就会走else逻辑业务
+        flag=!flag;
+        if(flag){
+         timeId= setInterval(function(){
+             //获取随机的表格对应的索引,这个是新的索引
+            let newIndex= parseInt(Math.random() * tds.length);
+            //然后把上次旧的索引对应的表格颜色背景改为"
+            tds[lastIndex].style.backgroundColor="";
+            //新的索引对应的表格颜色背景改为pink
+            tds[newIndex].style.backgroundColor="pink";
+            //执行替换背景颜色之后，那么newIndex就是lastIndex
+            lastIndex=newIndex;
+          },300)
+          btn.innerHTML="停止抽奖";
+        }else{
+          //停止定时器
+          clearInterval(timeId);
+          btn.innerHTML="开始抽奖";
+        }
+      })
+  </script>
+  
+</body>
+</html>

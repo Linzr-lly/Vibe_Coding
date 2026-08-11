@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瓦洛兰特开黑小广场</title>
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f1923;
+            color: #ece8e1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(rgba(15, 25, 35, 0.8), rgba(15, 25, 35, 0.9)), url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt29d06f1b743a7009/62d4274793716346700c7204/Valorant_Map_Pearl_Screenshot_3.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 音乐按钮样式 */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 74, 74, 0.2);
+            border: 1px solid #ff4a4a;
+            color: #ff4a4a;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            opacity: 0.5; /* 初始为暂停状态的外观 */
+        }
+
+        .music-toggle.playing {
+            opacity: 1;
+            background: #ff4a4a;
+            color: #fff;
+            box-shadow: 0 0 15px #ff4a4a;
+        }
+
+        .music-toggle:hover {
+            opacity: 1;
+            background: #ff4a4a;
+            color: #fff;
+            box-shadow: 0 0 15px #ff4a4a;
+        }
+
+        /* 主容器 */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff4a4a;
+            text-shadow: 0 0 10px rgba(255, 74, 74, 0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8b9bb4;
+            margin-bottom: 30px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.5), transparent);
+            margin-bottom: 30px;
+        }
+
+        .form-card {
+            background: rgba(15, 25, 35, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #00e5ff;
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #ff4a4a;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button.submit-btn:hover {
+            background: #ff2a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 74, 74, 0.4);
+        }
+
+        button.submit-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="music-toggle" id="musicBtn" title="播放/暂停背景音乐">♪</button>
+    
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放。
+    </audio>
+
+    <div class="container">
+        <h1>瓦洛兰特开黑小广场</h1>
+        <p class="subtitle">寻找你的专属队友，一起制霸战场</p>
+        <hr>
+        
+        <div class="form-card">
+            <form id="recruitForm">
+                <div class="form-group">
+                    <label for="username">游戏ID / 昵称</label>
+                    <input type="text" id="username" placeholder="例如：JettMain_123" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rank">当前段位</label>
+                    <input type="text" id="rank" placeholder="例如：超凡入圣 2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">擅长位置</label>
+                    <input type="text" id="role" placeholder="例如：决斗者 (捷风/雷兹)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">留言 / 寻找什么样的队友</label>
+                    <textarea id="message" placeholder="例如：晚上8点在线，来个能报点的..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">发布招募</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        // 处理音频加载失败
+        bgMusic.addEventListener('error', () => {
+            musicBtn.style.display = 'none'; // 如果音频不可用，直接隐藏按钮
+            console.warn('背景音乐加载失败，已隐藏音乐按钮');
+        });
+
+        function togglePlayState() {
+            if (isPlaying) {
+                musicBtn.classList.remove('playing');
+            } else {
+                musicBtn.classList.add('playing');
+            }
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                togglePlayState();
+            } else {
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        togglePlayState();
+                    }).catch(() => {
+                        alert('播放失败，请先点击页面任意位置激活音频');
+                        // 不改变状态
+                    });
+                }
+            }
+        });
+        
+        // 表单提交
+        document.getElementById('recruitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('招募发布成功！(这是一个演示页面)');
+            // 可选：重置表单
+            // this.reset();
+        });
+    </script>
+</body>
+</html>

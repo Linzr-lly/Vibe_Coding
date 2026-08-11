@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 函数练习
+
+    // 计算n到m的和（数组版）
+    /*  let sum1 = (n,m)=>{
+       let arr = []; 
+       let sum = 0;
+       for(let i=0;i<=m-n;i++){
+         arr[i] = n+i;
+       }
+       document.writeln(arr);
+       
+       for(let i=0;i<arr.length;i++){
+         sum = sum + arr[i];
+        
+       }
+        return sum;
+     }
+     document.writeln(sum1(5,8)); */
+
+    // 计算n到m的和（循环版）
+    // function sum(n,m){
+    //   let sum1 = 0;
+    //   for(let i = n;i<=m;i++){
+
+    //     sum1 = sum1 + i;
+    //   }
+    //   return sum1;
+    // }
+    // document.writeln(sum(1,2));
+
+
+    let arr = new Array(21, 34, 12);
+    console.log(arr);
+    console.log("-----------------" + "<br>");
+    arr[0] = 110;
+    arr[1] = 211;
+    arr[2] = 985;
+    for (index in arr) {
+      console.log(arr[index]);
+    }
+    console.log("-----------------" + "<br>");
+    arr.push(520,999);
+    arr.forEach(n => {
+      console.log(n);
+    });
+    console.log("-----------------" + "<br>");
+    console.log(arr);
+    console.log("-----------------" + "<br>");
+    console.log(arr.splice(2,1));
+    console.log(arr);
+    console.log("-----------------" + "<br>");
+    console.log(arr.sort());
+    console.log("-----------------" + "<br>");
+    console.log(arr);
+  </script>
+</body> 
+
+</html>

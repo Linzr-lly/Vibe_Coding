@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #monitor {
+      margin-left: 10px;
+      font-size: 14px;
+    } 
+    </style>
+</head>
+<body>
+    用户名：<input type = "text" id = "username"><span id = "monitor"> </span><br>
+    手机号：<input type = "text" id = "phone"><span id = "monitor2"> </span>
+  <script>
+    //根据CSS选择器获取DOM元素
+    let username = document.querySelector("#username");
+    let monitor = document.querySelector("#monitor");
+    let phone = document.querySelector("#phone");
+    let monitor2 = document.querySelector("#monitor2");
+
+    username.addEventListener("focus",function(){
+      console.log("获得焦点");
+       
+    username.addEventListener("blur",()=>{
+      let currrrentUsername = username.value;
+      //获取当前输入的用户名，赋值给变量currrrentUsername，通过value属性获取，判断是否为admin用户名
+      //不能写在外面,需要在事件触发时（即用户输入或失去焦点时）去实时获取当前的值，而不是在页面加载时就获取
+      console.log("失去焦点");
+       if(currrrentUsername == "admin"){
+        monitor.innerHTML = "用户名已存在！";
+        monitor.style.color = "red";
+      }
+    })  
+    })
+    phone.addEventListener("focus",function(){
+      console.log("获得焦点");
+    })
+    phone.addEventListener("blur",()=>{
+      console.log("失去焦点");
+      let currrrentPhone = phone.value;//获取当前输入的手机号
+      // if(currrrentPhone.split("").length != 1){
+      //   monitor2.innerHTML = "手机号不能为空！";
+      //   monitor2.style.color = "red";
+      // }
+      // else 
+        if(currrrentPhone.length != 11){
+        //text类型是字符串，直接用length属性获取长度，
+        //空格也算一个字符
+        monitor2.innerHTML = "手机号格式错误！";
+        monitor2.style.color = "red";
+      }else{
+        monitor2.innerHTML = "手机号格式正确！";
+        monitor2.style.color = "green";
+      }
+
+      }
+    )
+    username.addEventListener("keydown",(e)=>{
+      let monitorValue = monitor.value;
+      let keyword = username.value;
+      console.log("用户输入了键");
+      if(e.keyCode ==13){
+        monitor.innerHTML = "输入完毕！";
+    }})
+    username.addEventListener("keyup",()=>{
+      console.log("用户松开了键");
+    })
+    </script>
+
+
+  
+</body>
+</html>

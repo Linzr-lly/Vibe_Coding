@@ -1,0 +1,27 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        ["劳斯莱斯一辆","5元代购圈一张","笔记本一个","谢谢惠顾","10元现金"]
+        <br>
+        <button id="start">"开始抽奖"</button>
+    </div>
+    <script>
+        let str = ["劳斯莱斯一辆", "5元代购圈一张", "笔记本一个", "谢谢惠顾", "10元现金"]
+        let start = document.querySelector("#start")
+        start.addEventListener("click", () => {
+            //随机出一个索引[0 4]
+            let index = parseInt(Math.random() * str.length);
+            alert(str[index])
+        })
+
+    </script>
+</body>
+
+</html>

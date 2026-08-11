@@ -1,0 +1,48 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    用户名：<input type="text" id="username"> <span id="msg"></span> <br>
+    手机号：<input type="text" id="phone"> <span id="tip"></span> <br>
+    <script>
+        let username = document.querySelector("#username");
+        let msg = document.querySelector("#msg");
+        let phone = document.querySelector("#phone");
+        let tip = document.querySelector("#tip");
+
+        username.addEventListener('focus', function () {
+            console.log("获得焦点")
+            msg.innerHTML = ""
+        })
+
+        username.addEventListener('blur', function () {
+            let value = phone.value
+            if ("admin" == value) {
+                msg.innerHTML = "用户名已存在！"
+                msg.style.color = "red";
+            }
+        })
+
+        phone.addEventListener('focus', function () {
+            console.log("获得焦点")
+            tip.innerHTML = ""
+        })
+
+        phone.addEventListener('blur', function () {
+            let value = phone.value
+            if (value.length != 11) {
+                tip.innerHTML = "手机号不合法！"
+                tip.style.color = "red";
+            }
+        })
+
+
+    </script>
+</body>
+
+</html>

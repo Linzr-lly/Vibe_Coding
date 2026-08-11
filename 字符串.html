@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body><script>  
+  let str = "abcdefghigklmn";
+  let name = new String("无名之辈");
+  // console.log(name);
+  // console.log(str);
+  // for(let i = 0; i<str.length;i++){
+  //   console.log(str.charAt(i));
+  // }
+//charAt()方法可以获取字符串的指定索引位置的字符，返回值为字符串
+
+
+//trim()方法可以删除字符串首尾的空格，返回值为字符串
+let song = "  我是无名的人  ";
+console.log("原始字符串长度为："+song.length);
+console.log("原始字符串为："+song);    //原始字符串为：  我是无名的人  "，长度为10
+let newSong = song.trim();
+console.log("新字符串为："+newSong);
+console.log("取空格的字符长度为："+newSong.length);//新字符串长度为8
+//replace()方法可以替换字符串中的指定子字符串，返回值为字符串
+//substring()方法可以获取字符串的指定子字符串，返回值为字符串
+let title = "从前从前，有个人爱你很久";
+console.log("原始字符串为："+title);
+let newTitle = title.substring(14,8);
+console.log("新字符串为："+newTitle);
+//split()方法可以将字符串转换为数组，返回值为数组
+let character = "韩信、赵云、张飞、马超";
+console.log("原始字符串为："+character);
+let newCharacter = character.split("、");
+console.log("新字符串转化的一个新的数组为：");
+console.log(newCharacter);
+console.log("新数组的长度为："+newCharacter.length);
+</script>
+  
+</body>
+</html>

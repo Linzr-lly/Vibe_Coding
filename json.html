@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let student = {
+      name:" 小沐",
+      age: 18,
+      sex: "女",
+      address: "中国",
+      study: function () {
+        console.log(this.name + "在学习");
+      },
+      song: function () {
+        console.log(this.name + "在唱歌");
+      }
+      , introduce: function () {
+        console.log(this.name + "是一个" + this.age + "岁的" + this.sex + "，来自" + this.address);
+      }
+    }
+    student.introduce();
+    student.study();
+    student.song();
+    
+    console.log(student);
+    console.log(student.introduce);
+    console.log(student.study);
+    console.log(student.song);
+  </script>
+</body>
+
+</html>

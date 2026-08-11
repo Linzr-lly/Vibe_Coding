@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #b1{
+      width: 500px;
+      height: 500px;
+      margin: auto;
+      background-color: pink;
+      border-radius: 50%;
+      border: none;
+      font-size: 150px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <input type = button value = "点击我" id="b1" onclick="on()" onmouseenter="onmouseenter()" onmouseleave="onmouseleave()">
+  <script>
+    let b1 = document.querySelector("#b1");
+    // function onclick(){
+    //  alert("点我干嘛！");
+    // }
+    // b1.addEventListener("click",onclick);
+
+  // 事件绑定的不同写法
+  // 1. 行内事件绑定
+    // function on(){
+    //   alert("点我干嘛！");
+    // }
+   
+
+  // 2. 内部事件绑定
+    function on(){
+      alert("点我干嘛！");
+    }
+    // b1.addEventListener("click",on);
+    function onmouseenter(){
+      console.log("鼠标移入按钮！");
+    }
+    function onmouseleave(){
+      console.log("鼠标移出按钮！");
+    }
+    //  b1.addEventListener("mouseenter",onmouseenter);
+    //  b1.addEventListener("mouseleave",onmouseleave);
+
+
+    // b1.addEventListener("click",()=>{
+    //   alert("点我干嘛11111111111111111！");
+    // });
+    // b1.addEventListener("click",()=>{
+    //   alert("点我干嘛！22222222222222222");
+    // });
+  </script>
+  
+</body>
+</html>

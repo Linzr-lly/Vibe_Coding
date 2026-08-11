@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 匿名函数
+    let fun1 = function (a, b) {
+      let sum = a + b;
+      document.write("我是一个匿名函数，俩数和是  "+sum +"<br>"); 
+      return sum;
+
+    }
+    document.write(fun1(1,2));
+    document.write('<br>');
+    //箭头函数
+    let fun2 = (a,b)=>{
+      let sum = a+b;
+      return sum;
+    }
+    document.write("箭头函数俩数和是  "+fun2(4,2));
+    /* 箭头函数的箭头：
+    (参数1,参数2,参数3)=>{
+      函数体
+      return 返回值;
+    }
+    */
+    
+  </script>
+
+</body>
+
+</html>

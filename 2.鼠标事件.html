@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #father{
+      
+      width: 500px;
+      height: 500px;
+      background-color: pink;
+      margin: 0 auto;
+    }
+    #son{
+      width: 200px;
+      height: 200px;
+      background-color: rgb(0, 98, 255);
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="father">
+    <div id="son"></div>
+  </div>
+  <script>
+    let father = document.querySelector("#father");
+    let son = document.querySelector("#son");
+    /* father.addEventListener("mouseover",()=>{
+      console.log("鼠标悬停在父元素上");
+      console.log("移入")
+    })
+    father.addEventListener("mouseout",()=>{
+      console.log("鼠标移出父元素");
+      console.log("移出")
+    }) */
+    //会发生事件冒泡bug
+    //鼠标悬停在父元素上，会触发父元素的鼠标悬停事件
+    //鼠标悬停在子元素上，会触发子元素的鼠标悬停事件
+    //鼠标移出父元素，会触发父元素的鼠标移出事件
+    //鼠标移出子元素，会触发子元素的鼠标移出事件
+
+
+
+    father.addEventListener("mouseenter",()=>{
+      console.log("鼠标悬停在子元素上");
+      console.log("移入")
+    })
+    father.addEventListener("mouseleave",()=>{
+      console.log("鼠标移出子元素");
+      console.log("移出")
+    })
+    //不会发生事件冒泡bug，故优先选择mouseenter和mouseleave事件
+    </script>
+</body>
+</html>

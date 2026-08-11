@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="btn">
+    <p><span id="time" style="color:red;">5</span>秒后跳转百度</p>
+  </div>
+  <script>
+    // 1. 点击按钮，跳转百度
+    let time = document.querySelector("#time");
+    let count = 5;
+    setInterval(() => {
+      count--;
+      time.innerHTML = count;
+      if(count <= 0){
+        window.location.href = "https://www.baidu.com";
+        return;
+      }
+    }, 1000);
+  </script>
+
+  <body>
+
+  </body>
+
+</html>

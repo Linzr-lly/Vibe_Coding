@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    window.alert("你好");//警告框 ，只能点击确定，没有返回值
+    //window.方法名！！！
+    let c = confirm("是否成年？？？");
+    // let c = window.confirm("是否成年？？？");
+    if (c) {
+      document.write("成年人了嘿嘿嘿嘿,5秒后会自动跳转");
+       var count = 5;
+    setInterval(function () {
+      count--;
+      document.write("已过了" + count + "秒" + "<br>");
+    }
+      , 1000)
+
+
+      setTimeout(function(){
+        document.write("Bom!!!!!!!!!!");
+        window.location.href = "https://yandex.com";
+        window.location.href;   
+      },5000)
+    } else {
+      document.write("未成年?,给我滚出去！！！");
+    }
+  </script>
+
+</body>
+
+</html>

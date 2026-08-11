@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=
+  , initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <form id="form">
+    用户名：<input type="text" id="username"><br>
+    密 &nbsp;&nbsp;&nbsp;&nbsp;码：<input type="password" id="password">
+    <br>
+    <input type="submit" value="提交">
+    </form>
+    <script>
+      let username = document.querySelector("#username");
+      let password = document.querySelector("#password");
+      let form = document.querySelector("#form");
+      form.addEventListener("submit", (e) => {
+        // console.log("提交");
+        alert("不给提交！");
+        e.preventDefault();//阻止表单默认提交行为       
+
+      })
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #result{
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    </style>
+</head>
+<body>
+  <div id="result">您好，支付完成，<span id = "count">5</span>秒后将跳转至<a href="https://jd.com">官网</a>首页~</div>
+</body>
+  <script>
+    //1.获取id为count的元素
+    let count = document.querySelector("#count");
+    //2.获取他的值
+    let num = count.innerHTML;
+    //3.定时器，每秒执行一次，将变化的数值赋值给元素
+    let timer = setInterval(function(){
+      num--;
+      if(num == 0){
+        window.location.href = "https://www.jd.com/"
+        return;
+      }else{
+        count.innerHTML = num;
+      }
+    },1000)  
+    let 
+    </script>
+</html>

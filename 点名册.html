@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>点名册</title>
+</head>
+<body>
+  <h1 id="title">点名册</h1>
+  <div id="nameDisplay">
+    <p>待定名单</p>
+    </div>
+  <input type="button" value="点名" id="btn">
+  <script>
+    // 点击按钮，随机点名名册
+    let nameDisplay = document.querySelector("#nameDisplay");
+    let btn = document.querySelector("#btn");
+    const nameList = [
+    "王昊儒", "耿相光", "潘韶涵", "张训意", "刘子毅", 
+    "刘朔", "曹恒伟", "代福旺", "张俊杰", "李厚德", 
+    "王志浩", "李良雨", "窦希泰", "田保亲", "孙嘉骏", 
+    "贾奇", "韩伟亭", "徐家庆", "李鑫照", "何知运", 
+    "高兴文", "宋兴明", "于正", "刘佳昕", "张晨阳", 
+    "柳万豪", "杨浩然", "王林", "耿兴国(班长)", "王业轩", 
+    "李龙腾", "张成运", "张新凯", "杨铭坤", "霍昱如", 
+    "姜云蓝", "杨兆法", "王福翔", "刘雨琦", "马一凡", 
+    "季中彬", "沈凯辰", "孙凯"];
+    let flag = true;
+    btn.addEventListener("click",()=>{
+      if(flag){
+        timer = setInterval(function(){
+           let randomIndex = parseInt(Math.random() * nameList.length);
+           let randomName = nameList[randomIndex];
+           nameDisplay.innerHTML = randomName;// 显示随机姓名,div,span等标签都可以用innerHTML属性显示内容
+        },100);
+        btn.value = "停止";
+        flag = false;
+       
+
+      }else{
+        clearInterval(timer);
+        btn.value = "点名";// 重置按钮文本,因为button有value属性，故必须用value属性
+        flag = true;
+      }
+    })
+
+    </script>
+</body>
+</html>

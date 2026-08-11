@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  table {
+    margin: auto;
+    width: 400px;
+    border-collapse: collapse;
+  }
+
+  td {
+    border: 1px solid #c3c3c3;
+    text-align: center;
+    line-height: 100px;
+  }
+ 
+</style>
+<body>
+  <button id="lotteryButton">开始抽奖</button>
+  <div id="result"></div>
+
+  <table>
+    <tr>
+      <td>刘亦菲</td>
+      <td>周迅</td>
+      <td>张韶涵</td>
+    </tr>
+
+    <tr>
+      <td>王祖贤</td>
+      <td>蔡依林</td>
+      <td>蔡少芬</td>
+    </tr>
+
+    <tr>
+      <td>钟丽缇</td>
+      <td>钟楚红</td>
+      <td>黎姿</td>
+    </tr>
+
+  </table>
+  </body>
+  <script>
+    //1.获取按钮并添加点击事件监听
+    let btn = document.querySelector("#lotteryButton");
+    let result = document.querySelector("#result");
+    //2.获取所有td元素，打包成数组
+    let tds = document.querySelectorAll("td");
+    //3.定义一个变量，用于记录上一个随机数
+    let lastIndex = 0;
+    let flag = false;
+    let timeId; 
+    btn.addEventListener("click",()=>{
+      flag = !flag;// 切换flag的值，true变false，false变true,实现抽奖功能的切换与循环
+      if(flag){
+        timeId = setInterval(function(){
+          let newIndex = parseInt(Math.random() * tds.length);
+          tds[lastIndex].style.backgroundColor = "";
+          tds[newIndex].style.backgroundColor = "pink";
+          lastIndex = newIndex;
+        },300);
+        btn.innerHTML = "停止抽奖";
+      }else{
+        clearInterval(timeId);
+        btn.innerHTML = "开始抽奖";
+      }
+    }
+
+
+    )
+
+  </script>
+</html>

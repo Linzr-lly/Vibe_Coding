@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>猜数字游戏</h1>
+</body>
+<script>
+  // 1. 生成一个随机数
+  let num = parseInt(Math.random() * 100 + 1);
+  let count = 0;
+  // 2. 猜数字
+  while (true) {
+    let guess = prompt("请输入你猜的数字（1-100）");
+    count++;
+    if(guess == num){
+      alert("恭喜你猜对了！");
+      break;
+    }else if(guess > num){
+      alert("你猜的数字太大了！");
+    }else{
+      alert("你猜的数字太小了！");
+    }
+
+  }
+  // 3. 游戏结束
+  alert("游戏结束！");
+  alert("你猜了" + count + "次");
+
+
+</script>
+
+</html>

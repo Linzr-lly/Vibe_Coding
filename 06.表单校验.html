@@ -1,0 +1,108 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        label {
+            display: inline-block;
+            width: 80px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        input {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            width: 150px;
+        }
+
+        .tip {
+            color: #ff0000;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>用户注册</h1>
+        <form id="form">
+            <label for="username">用户名：</label>
+            <input type="text" id="username" name="username" placeholder="用户名不能为空且长度在4-16个字符">
+            <span class="tip" id="name_msg"></span> <br>
+
+            <label for="phone">手机号：</label>
+            <input type="text" id="phone" name="phone" placeholder="手机号不能为空且长度为11位">
+            <span class="tip" id="phone_msg"></span>
+            <br>
+            <input type="submit" value="提交" class="btn">
+            <input type="reset" value="重置" class="btn">
+        </form>
+    </div>
+    <script>
+        let username = document.querySelector("#username")
+        let phone = document.querySelector("#phone")
+        let name_msg = document.querySelector("#name_msg")
+        let phone_msg = document.querySelector("#phone_msg")
+        let form = document.querySelector("#form")
+
+        //1.当用户名不满足条件，提示内容 展示name_msg元素里
+        function checkUserName() {
+            let flag = true;
+            let value = username.value
+            if (value == "" || value.length < 4 || value.length > 16) {
+                //不合法
+                name_msg.innerHTML = "用户名不合法"
+                name_msg.style.color = "red"
+                flag = false
+            }
+             return flag
+        }
+        //绑定的失去焦点
+        username.addEventListener('blur', checkUserName)
+        //绑定的获取焦点
+        username.addEventListener('focus', function () { name_msg.innerHTML = "" })
+
+
+
+        //2.手机号事件
+        function checkPhone() {
+            let flag = true
+            let value = phone.value;
+            if (value == "" || value.length != 11) {
+                //不合法
+                phone_msg.innerHTML = "手机号不合法"
+                phone_msg.style.color = "red"
+                flag = false
+            }
+            return flag
+        }
+
+        phone.addEventListener("blur",checkPhone);
+        phone.addEventListener("focus",function(){phone_msg.innerHTML=""});
+
+
+        //3.表单事件
+        function checkForm(e){
+            //只要 checkPhone() 和 checkUserName() 有一个返回false 阻止
+            if(checkPhone() == false || checkUserName() == false){
+                e.preventDefault();
+            }
+        }
+        form.addEventListener("submit",checkForm)
+
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            /* 设置表格的宽度 */
+            width: 60%;
+            /* 将表格边框合并，消除单元格之间的间距 */
+            border-collapse: collapse;
+            /* 将表格边框间的距离设置为0，确保没有任何间距 */
+            border-spacing: 0;
+            /* 文本居中对齐 */
+            text-align: center;
+            /* 版心居中展示 */
+            margin: auto;
+            /* 距离顶部的外边距 */
+            margin-top: 20px;
+            /* 行高 */
+            line-height: 30px;
+            /* 字体 */
+            font-family: 'Courier New', 华文中宋, monospace;
+        }
+
+        table,
+        tr,
+        th,
+        td {
+            /* 设置表格的边框 */
+            border: 1px solid black;
+        }
+
+        h1 {
+            /* 文本居中对齐 */
+            text-align: center;
+        }
+
+        .footer_btn {
+            /* 文本居中对齐 */
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="title">用户信息表</h1>
+
+    <table>
+        <tr>
+            <th>编号</th>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>性别</th>
+            <th>爱好</th>
+        </tr>
+        <tr class="data">
+            <td>1</td>
+            <td>Tom</td>
+            <td>18</td>
+            <td>男</td>
+            <td>Java , JS , HTML , Vue</td>
+        </tr>
+        <tr class="data">
+            <td>2</td>
+            <td>Cat</td>
+            <td>12</td>
+            <td>女</td>
+            <td>Java , JS , HTML , Vue</td>
+        </tr>
+        <tr class="data">
+            <td>3</td>
+            <td>Lee</td>
+            <td>21</td>
+            <td>男</td>
+            <td>Java , Vue</td>
+        </tr>
+        <tr class="data">
+            <td>4</td>
+            <td>Jerry</td>
+            <td>19</td>
+            <td>女</td>
+            <td>JS , HTML , Vue</td>
+        </tr>
+        <tr class="data">
+            <td>5</td>
+            <td>Jack</td>
+            <td>25</td>
+            <td>男</td>
+            <td>Java</td>
+        </tr>
+        <tr class="data">
+            <td>6</td>
+            <td>Jones</td>
+            <td>22</td>
+            <td>女</td>
+            <td>HTML , Vue</td>
+        </tr>
+    </table>
+    <script>
+        let trs = document.querySelectorAll(".data");
+        //给每一行绑定事件
+        /* for (let index = 0; index < trs.length; index++) {
+            trs[index].addEventListener('mouseenter', function () {
+                if (index % 2 == 0) {
+                    //索引为偶数
+                    trs[index].style.background = "pink";
+                } else {
+                    trs[index].style.background = "orange";
+                }
+            });
+
+            trs[index].addEventListener('mouseleave', function () {
+
+                //还原
+                trs[index].style.background = "";
+
+            });
+        } */
+
+        trs.forEach((tr, index) => {
+            tr.addEventListener('mouseenter', function () {
+                if (index % 2 == 0) {
+                    //索引为偶数
+                    tr.style.background = "pink";
+                } else {
+                    tr.style.background = "orange";
+                }
+            })
+            tr.addEventListener('mouseleave', function () {
+
+                tr.style.background = "";
+
+            })
+
+
+        })
+    </script>
+</body>
+
+</html>

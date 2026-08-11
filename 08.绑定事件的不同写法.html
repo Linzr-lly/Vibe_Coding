@@ -1,0 +1,48 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <input type="button" id = "btn" value = "点我一下试试" onclick="on()" onmouseenter="" onmouseleave="" > -->
+    <input type="button" id="btn" value="点我一下试试">
+    <script>
+        /* 
+           弊端：
+               1.js和html融合一起写，耦合性高，不利于维护
+               2.事件单一
+        */
+        /*    function on(){
+               alert("试试就试试")
+           } */
+
+        let btn = document.querySelector("#btn")
+        
+
+        /* 
+        第二种写法：
+         btn.onclick = function () {
+            alert("111111");
+        }
+
+        btn.onclick = function () {
+            alert("222222");
+        }
+         弊端：相同事件前面的会被覆盖！    
+        */
+
+        //推荐写法
+
+        btn.addEventListener("click", () =>{alert("11111")})
+
+        btn.addEventListener("click", () =>{alert("22222")})
+
+
+
+    </script>
+</body>
+
+</html>

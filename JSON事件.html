@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <input type="button" value="大按钮" id="btn">
+  <p id="p">滴答滴答滴答滴答</p>
+  <script>
+    // 1. 获取元素
+    let btn = document.querySelector("#btn");
+    let title = document.querySelector("#p"); // 这里的 title 就是那个 p 标签
+
+    // 2. 按钮点击事件
+    btn.addEventListener('click', function () {
+      alert("点我干啥");
+    });
+
+    // 3. 鼠标移入事件 (Mouse Over)
+    // 注意：这里使用 title 引用刚才获取的元素，并且颜色值要加引号
+    title.addEventListener("mouseover", () => {
+      title.style.color = "red"; // 修正1: 使用 title 而不是 p；修正2: 加上引号
+    });
+
+    // 4. 鼠标移出事件 (Mouse Out) - 建议补充这个，否则鼠标移开后还是红色
+    title.addEventListener("mouseout", () => {
+      title.style.color = "black"; // 恢复默认颜色或指定颜色
+    });
+  </script>
+
+</body>
+</html>

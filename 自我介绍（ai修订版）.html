@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李良雨 - 个人主页</title>
+    <style>
+        /* ============ 全局重置与变量 ============ */
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e8e8e8;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #e8ecf1 0%, #f0f2f5 30%, #e8ecf1 60%, #f5f0eb 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.8;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ============ 动态背景粒子 ============ */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.06;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.06;
+            }
+            90% {
+                opacity: 0.06;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ============ 主容器 ============ */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ 顶部导航条 ============ */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 0;
+            margin-bottom: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ============ 头部卡片 ============ */
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 48px 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), #f39c12, var(--accent));
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 4px 16px rgba(231, 76, 60, 0.3);
+        }
+
+        .hero-card h1 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+        }
+
+        .hero-card .subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .typing-wrapper {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--accent);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ============ 通用卡片 ============ */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 32px 36px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .card h2 .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .icon-red {
+            background: #fde8e8;
+            color: var(--accent);
+        }
+
+        .icon-blue {
+            background: #e8f0fe;
+            color: #3498db;
+        }
+
+        .icon-green {
+            background: #e8f8e8;
+            color: #27ae60;
+        }
+
+        .icon-orange {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+
+        /* ============ 个人信息网格 ============ */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .info-item {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 16px 20px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .info-item:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-item .label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-item .value {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .intro-text {
+            margin-top: 20px;
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.9;
+            padding: 16px 20px;
+            background: var(--bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* ============ 技能进度条 ============ */
+        .skill-bar {
+            margin-bottom: 18px;
+        }
+
+        .skill-bar:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .skill-header .percent {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============ 目标区块 ============ */
+        .goal-box {
+            background: linear-gradient(135deg, #fde8e8, #fef5e7);
+            border-radius: 12px;
+            padding: 24px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-box .goal-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .goal-box .goal-note {
+            margin-top: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ============ 照片区块 ============ */
+        .photo-wrapper {
+            text-align: center;
+        }
+
+        .photo-wrapper img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .photo-wrapper img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .link-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 12px 24px;
+            margin-top: 20px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .link-card:hover {
+            border-color: var(--accent-light);
+            background: #fde8e8;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .link-card .bilibili-icon {
+            width: 28px;
+            height: 28px;
+            background: #fb7299;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* ============ 页脚 ============ */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .footer .heart {
+            color: var(--accent);
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* ============ 滚动渐入动画 ============ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 600px) {
+            .hero-card {
+                padding: 32px 20px;
+            }
+            .hero-card h1 {
+                font-size: 26px;
+            }
+            .card {
+                padding: 24px 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 16px 12px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 动态背景粒子 -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+
+        <!-- 主题切换 -->
+        <div class="top-bar">
+            <button class="theme-toggle" id="themeToggle" title="切换主题">
+                🌙 暗色模式
+            </button>
+        </div>
+
+        <!-- 头部卡片 -->
+        <div class="hero-card fade-in">
+            <div class="avatar">李</div>
+            <h1>李良雨</h1>
+            <p class="subtitle">计算机科学与技术 · 大四在读</p>
+            <p style="margin-top: 10px; font-size: 16px; color: #666;">
+                <span class="typing-wrapper" id="typingText"></span><span class="cursor"></span>
+            </p>
+        </div>
+
+        <!-- 个人信息 -->
+        <div class="card fade-in">
+            <h2>
+                <span class="icon icon-red">📋</span>
+                基本信息
+            </h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">姓名</div>
+                    <div class="value">李良雨</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">性别</div>
+                    <div class="value">男</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">年龄</div>
+                    <div class="value">22 岁</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">专业</div>
+                    <div class="value">计算机科学与技术</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">家乡</div>
+                    <div class="value">山东省临沂市</div>
+                </div>
+            </div>
+            <div class="intro-text">
+                大家好，我是一名计算机科学与技术专业的大四学生。热爱编程，喜欢探索新技术，期待在未来的职业生涯中不断成长与突破。
+            </div>
+        </div>
+
+        <!-- 技能 -->
+        <div class="card fade-in">
+            <h2>
+                <span class="icon icon-blue">💻</span>
+                专业技能
+            </h2>
+            <div class="skill-bar">
+                <div class="skill-header">
+                    <span>HTML / CSS</span>
+                    <span class="percent" data-target="85">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="85"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-header">
+                    <span>JavaScript</span>
+                    <span class="percent" data-target="70">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="70"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-header">
+                    <span>Java</span>
+                    <span class="percent" data-target="75">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="75"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-header">
+                    <span>Python</span>
+                    <span class="percent" data-target="65">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="65"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-header">
+                    <span>数据结构与算法</span>
+                    <span class="percent" data-target="72">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="72"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 学习目标 -->
+        <div class="card fade-in">
+            <h2>
+                <span class="icon icon-green">🎯</span>
+                学习目标
+            </h2>
+            <div class="goal-box">
+                <div class="goal-text">成为一位专业的计算机工程师</div>
+                <div class="goal-note">为社会做出贡献 &nbsp;✨&nbsp; 高薪高薪高薪！</div>
+            </div>
+        </div>
+
+        <!-- 照片与推荐 -->
+        <div class="card fade-in">
+            <h2>
+                <span class="icon icon-orange">📷</span>
+                照片 & 推荐
+            </h2>
+            <div class="photo-wrapper">
+                <img src="img/1.jpg" alt="李良雨的个人照片" loading="lazy">
+
+                <p style="margin-top: 24px; color: var(--text-light);">平时我喜欢在B站上看黑马程序员的视频，强烈推荐给大家：</p>
+
+                <a href="https://space.bilibili.com/37974444" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <span class="bilibili-icon">B</span>
+                    访问黑马程序员B站主页
+                </a>
+
+                <div style="margin-top: 20px;">
+                    <a href="https://space.bilibili.com/37974444" target="_blank" rel="noopener noreferrer">
+                        <img src="img/1668012259590(1).png" alt="黑马程序员B站主页" loading="lazy" style="max-width: 280px;">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>用心创造 <span class="heart">❤</span> 用代码改变世界</p>
+            <p style="font-size: 12px; margin-top: 4px;">&copy; 2026 李良雨 · 个人主页</p>
+        </div>
+    </div>
+
+    <script>
+        // ============ 动态背景粒子 ============
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#e74c3c', '#ff6b6b', '#f39c12', '#3498db', '#27ae60'];
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 60 + 20;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 12 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                fragment.appendChild(particle);
+            }
+
+            container.appendChild(fragment);
+        })();
+
+        // ============ 打字机效果 ============
+        (function typeWriter() {
+            const el = document.getElementById('typingText');
+            const phrases = [
+                '热爱编程，追逐梦想 💪',
+                'Stay Hungry, Stay Foolish.',
+                '用代码书写未来 ✨'
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typeSpeed = 100;
+
+            function type() {
+                const current = phrases[phraseIndex];
+
+                if (isDeleting) {
+                    el.textContent = current.substring(0, charIndex - 1);
+                    charIndex--;
+                    typeSpeed = 50;
+                } else {
+                    el.textContent = current.substring(0, charIndex + 1);
+                    charIndex++;
+                    typeSpeed = 120;
+                }
+
+                if (!isDeleting && charIndex === current.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            setTimeout(type, 1000);
+        })();
+
+        // ============ 滚动渐入动画 ============
+        (function scrollReveal() {
+            const fadeEls = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            fadeEls.forEach(function (el) {
+                observer.observe(el);
+            });
+
+            // 页面加载时立即显示第一个可见的元素
+            setTimeout(function () {
+                fadeEls.forEach(function (el) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 100);
+        })();
+
+        // ============ 技能进度条动画 ============
+        (function animateSkills() {
+            const progressFills = document.querySelectorAll('.progress-fill');
+            const percentEls = document.querySelectorAll('.percent');
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        progressFills.forEach(function (fill) {
+                            const width = fill.getAttribute('data-width');
+                            fill.style.width = width + '%';
+                        });
+
+                        percentEls.forEach(function (percentEl) {
+                            const target = percentEl.getAttribute('data-target');
+                            animateNumber(percentEl, 0, parseInt(target), 1500);
+                        });
+
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const skillsCard = document.querySelector('.card:nth-child(4)');
+            if (skillsCard) {
+                observer.observe(skillsCard);
+            }
+        })();
+
+        function animateNumber(el, start, end, duration) {
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+                const current = Math.round(start + (end - start) * eased);
+                el.textContent = current + '%';
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // ============ 主题切换 ============
+        (function themeToggle() {
+            const btn = document.getElementById('themeToggle');
+            let isDark = false;
+
+            btn.addEventListener('click', function () {
+                isDark = !isDark;
+
+                if (isDark) {
+                    document.documentElement.style.setProperty('--primary', '#ecf0f1');
+                    document.documentElement.style.setProperty('--bg', '#1a1a2e');
+                    document.documentElement.style.setProperty('--card-bg', '#16213e');
+                    document.documentElement.style.setProperty('--text', '#e0e0e0');
+                    document.documentElement.style.setProperty('--text-light', '#a0a0a0');
+                    document.documentElement.style.setProperty('--border', '#2a2a4a');
+                    document.documentElement.style.setProperty('--shadow', '0 4px 20px rgba(0,0,0,0.4)');
+                    document.documentElement.style.setProperty('--shadow-hover', '0 8px 30px rgba(0,0,0,0.6)');
+                    document.body.style.background = 'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 30%, #16213e 60%, #0f0f23 100%)';
+                    btn.innerHTML = '☀️ 亮色模式';
+                } else {
+                    document.documentElement.style.setProperty('--primary', '#2c3e50');
+                    document.documentElement.style.setProperty('--bg', '#f0f2f5');
+                    document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                    document.documentElement.style.setProperty('--text', '#333333');
+                    document.documentElement.style.setProperty('--text-light', '#666666');
+                    document.documentElement.style.setProperty('--border', '#e8e8e8');
+                    document.documentElement.style.setProperty('--shadow', '0 4px 20px rgba(0,0,0,0.08)');
+                    document.documentElement.style.setProperty('--shadow-hover', '0 8px 30px rgba(0,0,0,0.15)');
+                    document.body.style.background = 'linear-gradient(135deg, #e8ecf1 0%, #f0f2f5 30%, #e8ecf1 60%, #f5f0eb 100%)';
+                    btn.innerHTML = '🌙 暗色模式';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
