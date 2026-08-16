@@ -1,0 +1,13 @@
+# ── 大文件：WAV 原音乐 285MB，超过 GitHub 单文件 100MB 限制，无法上传，保留本地即可 ──
+music/方大同 - 特别的人.wav
+
+# ── 旧的孤儿文件夹（index.html 已不再引用，不纳入版本库）──
+css/
+js/
+
+# ── Windows 系统文件 ──
+Thumbs.db
+Desktop.ini
+
+# ── 临时验证脚本 ──
+validate.js
